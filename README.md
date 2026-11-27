@@ -16,7 +16,7 @@ The documentation is organized around the fundamental software process activitie
 | [User Manual](docs/USER_MANUAL.md) | Instructions for the classroom demonstration |
 | [Developer Guide](docs/DEVELOPER_GUIDE.md) | Architecture, setup, API surface, data model, development, and deployment |
 | [Architecture & Data Model](docs/ARCHITECTURE.md) | Component architecture, entity relationships, and ticket lifecycle |
-| [Test Plan](docs/TEST_PLAN.md) | Functional, integration, system, and security test cases |\n| [Demo Script](docs/DEMO_SCRIPT.md) | Timed presentation walkthrough and presenter checklist |
+| [Test Plan](docs/TEST_PLAN.md) | Functional, integration, system, and security test cases |\n| [Security Review](docs/SECURITY_REVIEW.md) | Remediations, remaining risks, and validation evidence |\n| [Demo Script](docs/DEMO_SCRIPT.md) | Timed presentation walkthrough and presenter checklist |
 
 ## Technology
 
