@@ -195,3 +195,96 @@ ITASM demonstrates an integrated set of IT asset and service-management workflow
 - Sommerville, Ian. *Software Engineering*, 10th edition. Pearson. The report uses the textbook's fundamental software process activities—specification, design and implementation, validation, and evolution—as its lifecycle organization.
 - Next.js documentation: https://nextjs.org/docs
 - Vercel Functions documentation: https://vercel.com/docs/functions
+
+
+## 11. Project planning and lifecycle evidence
+
+This section makes the project-planning artifacts explicit and connects the work to the supplied course project-plan requirements. It is a retrospective plan/evidence summary; dates and completed-work claims should be reconciled with the team's actual semester records before submission.
+
+### 11.1 Selected process model
+
+An **iterative and incremental process** is appropriate for this semester-scale application. The team can deliver a thin working version of each major workflow, validate it, and then refine it. The four fundamental activities are revisited in each increment:
+
+| Sommerville process activity | ITASM work products / evidence |
+|---|---|
+| Software specification | Problem statement, scope, stakeholder needs, FR/NFR baseline, acceptance criteria, risk analysis |
+| Software design and implementation | Architecture, domain model, UI/API design, data model, implementation increments |
+| Software validation | Reviews, static checks, unit/API/integration/system tests, acceptance demonstration |
+| Software evolution | Defect correction, security hardening, persistence migration, usability improvements, updated documentation |
+
+The activities are not strictly one-time phases. For example, test findings can change requirements or design, and deployment feedback can create new evolution work.
+
+### 11.2 Functional decomposition and task set
+
+| Work package | Main tasks | Output |
+|---|---|---|
+| WP-1 Requirements and planning | Identify users, define scope, write FR/NFR, identify constraints and risks | Requirements baseline and project plan |
+| WP-2 Analysis and design | Model users/assets/licenses/tickets, define workflows, design UI/API and persistence | Architecture and data model |
+| WP-3 Implementation | Build dashboard, user views, asset module, license module, ticket module, triage | Integrated application increments |
+| WP-4 Verification | Review code, validate business rules, test APIs and workflows, record defects | Test plan, execution log, defect list |
+| WP-5 Deployment | Configure environment, deploy, smoke-test, document limitations | Hosted demonstration |
+| WP-6 Delivery and evolution | Complete report/manual, prepare demo, prioritize follow-on work | Final report and presentation package |
+
+### 11.3 Task network and dependencies
+
+```mermaid
+flowchart TD
+  A[Requirements and scope] --> B[Architecture and data design]
+  B --> C[Implementation increments]
+  C --> D[Unit and API verification]
+  D --> E[Integration and system testing]
+  E --> F[Deployment and smoke test]
+  F --> G[Final report and demonstration]
+  D --> C
+  E --> B
+```
+
+The feedback arrows represent iteration: defects or validation findings may require implementation or design changes before the next release candidate.
+
+### 11.4 Illustrative semester timeline
+
+The original project plan describes a 13-week semester schedule. The following preserves that planning structure; it is an intended schedule, not independently verified time-sheet evidence.
+
+| Period | Planned focus | Milestone / deliverable |
+|---|---|---|
+| Weeks 1–2 | Requirements and planning | Scope, requirements, risk register |
+| Weeks 3–4 | Analysis and design | Architecture, UML/domain model, data design |
+| Weeks 5–9 | Incremental development | Dashboard, users, assets, licenses, tickets, triage |
+| Weeks 10–11 | Verification and correction | Test execution, defect fixes, regression |
+| Weeks 12–13 | Deployment and documentation | Hosted demo, report, manual, presentation |
+
+### 11.5 Risk register and RM3 actions
+
+Probability and impact are qualitative planning estimates (Low / Medium / High). RM3 means risk mitigation, monitoring, and management.
+
+| Risk | Probability | Impact | Mitigation | Monitoring | Management / contingency |
+|---|---|---|---|---|---|
+| Schedule delay | Medium | High | Prioritize core workflows; time-box enhancements | Review milestone completion weekly | Defer nonessential polish; protect testing and demo time |
+| Technology learning curve | Medium | Medium | Use established framework patterns and small prototypes | Track blockers and time spent on unfamiliar tools | Reduce scope or use a simpler implementation |
+| Requirement changes | Low | Medium | Maintain a written baseline and record change rationale | Review requested changes at each milestone | Re-estimate and defer changes that threaten core scope |
+| Integration problems | Medium | High | Agree API/data contracts and integrate incrementally | Run smoke tests after each module integration | Isolate failing module; roll back to last working increment |
+| Security weaknesses in prototype | High | High | Avoid real data; remove sensitive API responses; enforce server-side authorization | Run negative tests for role spoofing and data exposure | Keep deployment as isolated classroom demo until remediated |
+| Ephemeral / concurrent JSON persistence | High | High | Clearly document prototype storage limitation | Test restart and concurrent-write behavior | Migrate to managed database before multi-user production use |
+| AI triage errors | Medium | Medium | Keep AI suggestions advisory and editable | Review sample classifications | Fall back to deterministic keyword triage and human review |
+
+### 11.6 Requirement-to-test traceability
+
+| Requirement | Primary verification |
+|---|---|
+| FR-01, FR-02 dashboard metrics and breakdowns | TC-01 plus consistency checks against seed records |
+| FR-03, FR-05 ticket submission and initial state | TC-02, TC-03 |
+| FR-04 category/priority/type suggestions | TC-04 plus representative ambiguous inputs |
+| FR-06, FR-07 ticket updates and activity visibility | TC-10, TC-11, TC-12 |
+| FR-08, FR-09 asset inventory and unique tags | TC-06, TC-07, TC-14 |
+| FR-10, FR-11 license seats and bounds | TC-08, TC-09 |
+| FR-12 user directory | SEC-01 and manual directory review |
+| FR-13 seed reset | TC-13, subject to reset authorization |
+| NFR-04 security | SEC-01 through SEC-05 |
+| NFR-05 data integrity | TC-06 through TC-12 |
+| NFR-07 deployment portability | Local build plus deployment smoke test |
+| NFR-08 recoverability | TC-13 and seed-data comparison |
+
+### 11.7 Change and configuration management
+
+For a small academic project, Git provides the configuration-management baseline. Each meaningful change should be committed with a descriptive message. The main branch should represent the latest integrated state; larger changes should be developed separately and merged only after review. Requirements, architecture, test cases, and user documentation should be updated when implementation behavior changes. A release candidate should be tagged or identified by its commit SHA so that the demonstrated version can be reproduced.
+
