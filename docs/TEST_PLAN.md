@@ -68,3 +68,8 @@ Before presenting the application as validated:
 - the main ticket, asset, and license workflows should be demonstrated end-to-end;
 - the report and user manual should match the final implementation;
 - known limitations and failed tests should be disclosed.
+
+
+## 7. Follow-up source review (2026-11-27)
+
+The working-copy hardening pass removed password fields from user/state API response projections, removed the password column from the Admin user table, and guarded production reset behind `ITASM_ENABLE_DEMO_RESET=true`. Seed-data integrity assertions and source-level assertions passed. This is not a complete authorization remediation: caller-controlled role fields, plaintext password storage, quick role sign-in, and ticket data exposure remain outstanding. Dependency installation timed out, so lint, type-check, and build remain unverified. See `SECURITY_REVIEW.md`.
