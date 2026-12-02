@@ -1,0 +1,679 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f4eefb;
+  --foreground: #241033;
+  --purple-950: #1a0c2c;
+  --purple-900: #241038;
+  --purple-800: #32164c;
+  --purple-700: #432060;
+  --purple-card: #2a1642;
+  --purple-line: #d9c6f0;
+  --orange: #c2410c;
+  --orange-deep: #9a3412;
+  --glow: rgba(255, 154, 72, 0.14);
+}
+
+.dark,
+.dark-theme {
+  --background: #0c0c0e;
+  --foreground: #f7f2fc;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Purple page. Orange is only a faint header/hero edge and small button accent. */
+.app-header {
+  background-color: var(--purple-900) !important;
+  background-image: radial-gradient(
+    220px 72px at 10% 0%,
+    var(--glow),
+    transparent 70%
+  ) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 176, 96, 0.22);
+}
+
+.app-hero {
+  background-color: #2a1248 !important;
+  background-image:
+    radial-gradient(150px 110px at 100% 0%, rgba(255, 150, 70, 0.12), transparent 68%),
+    linear-gradient(135deg, #2a1248 0%, #35185c 62%, #431e70 100%) !important;
+}
+
+.hero-accent-text {
+  background-image: linear-gradient(90deg, #f6edff, #ddc6ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Light surfaces: deep purple text, no grey-on-grey. */
+.bg-slate-50,
+.bg-slate-50\/70,
+.bg-slate-50\/80 {
+  background-color: #f4eefb !important;
+}
+
+.bg-white {
+  background-color: #fffcff !important;
+  color: #241033 !important;
+}
+
+.bg-slate-100 {
+  background-color: #efe4f8 !important;
+  color: #321848 !important;
+}
+
+.bg-slate-200 {
+  background-color: #e4d4f4 !important;
+}
+
+.bg-slate-400 {
+  background-color: #7c5aa8 !important;
+}
+
+.bg-slate-700,
+.hover\:bg-slate-700:hover {
+  background-color: #432060 !important;
+}
+
+.hover\:bg-slate-700\/80:hover {
+  background-color: rgba(67, 32, 96, 0.85) !important;
+}
+
+.bg-slate-800,
+.hover\:bg-slate-800:hover {
+  background-color: #32164c !important;
+}
+
+.bg-slate-800\/30,
+.hover\:bg-slate-800\/30:hover {
+  background-color: rgba(50, 22, 76, 0.4) !important;
+}
+
+.bg-slate-800\/50 {
+  background-color: rgba(50, 22, 76, 0.55) !important;
+}
+
+.bg-slate-800\/90 {
+  background-color: rgba(50, 22, 76, 0.92) !important;
+}
+
+.bg-slate-900 {
+  background-color: #241038 !important;
+}
+
+.bg-slate-900\/60 {
+  background-color: rgba(36, 16, 56, 0.72) !important;
+}
+
+.bg-slate-900\/90 {
+  background-color: rgba(36, 16, 56, 0.94) !important;
+}
+
+.border-slate-100,
+.border-slate-200,
+.divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+.divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #dcc8f0 !important;
+}
+
+.border-slate-300,
+.hover\:border-slate-300:hover {
+  border-color: #c4a6e4 !important;
+}
+
+.border-slate-700,
+.border-slate-800,
+.border-slate-800\/80 {
+  border-color: #5b3d7e !important;
+}
+
+.text-slate-900,
+.text-slate-800 {
+  color: #241033 !important;
+}
+
+.text-slate-700 {
+  color: #321848 !important;
+}
+
+.text-slate-600,
+.hover\:text-slate-600:hover {
+  color: #3e2458 !important;
+}
+
+.text-slate-500 {
+  color: #4a3268 !important;
+}
+
+.text-slate-400 {
+  color: #543872 !important;
+}
+
+.text-slate-200,
+.text-slate-300,
+.hover\:text-slate-200:hover {
+  color: #f3eaff !important;
+}
+
+.app-header .text-slate-400,
+.app-header .text-slate-500,
+.app-hero .text-slate-300,
+.app-hero .text-slate-400,
+.bg-slate-900 .text-slate-400,
+.bg-slate-800 .text-slate-400 {
+  color: #f0e6fb !important;
+}
+
+/* Blue and indigo fills become purple, except primary buttons. */
+.bg-blue-500,
+.bg-blue-600,
+.bg-indigo-600,
+.bg-violet-500,
+.bg-sky-500,
+.group:hover .group-hover\:bg-blue-500 {
+  background-color: #7c3aed !important;
+}
+
+.bg-blue-50,
+.bg-blue-50\/60,
+.bg-blue-100,
+.bg-indigo-50,
+.bg-indigo-50\/70,
+.bg-indigo-50\/80,
+.bg-indigo-100,
+.bg-purple-50,
+.hover\:bg-indigo-100:hover {
+  background-color: #f3e8ff !important;
+  color: #3b0764 !important;
+}
+
+.bg-blue-500\/20 {
+  background-color: rgba(124, 58, 237, 0.2) !important;
+}
+
+button.bg-blue-600,
+button.bg-blue-500 {
+  background-color: var(--orange) !important;
+  color: #fff !important;
+  border-color: var(--orange) !important;
+}
+
+button.bg-blue-600:hover,
+button.bg-blue-500:hover,
+button.hover\:bg-blue-700:hover,
+button.hover\:bg-blue-500:hover {
+  background-color: var(--orange-deep) !important;
+  border-color: var(--orange-deep) !important;
+  color: #fff !important;
+}
+
+button.bg-amber-500 {
+  background-color: #7c2d12 !important;
+  color: #fff !important;
+  border-color: #7c2d12 !important;
+}
+
+.border-blue-500 {
+  border-color: #e08a3c !important;
+}
+
+.border-blue-200,
+.border-blue-400\/30,
+.border-blue-500\/30,
+.border-blue-600,
+.border-indigo-100,
+.border-indigo-200,
+.border-purple-200 {
+  border-color: #c4b5fd !important;
+}
+
+button.border-blue-600 {
+  border-color: var(--orange) !important;
+}
+
+.text-blue-600,
+.text-blue-700,
+.text-blue-800,
+.text-indigo-600,
+.text-indigo-700,
+.text-indigo-800,
+.text-indigo-900,
+.text-indigo-950,
+.text-purple-700 {
+  color: #4c1d95 !important;
+}
+
+.text-blue-200,
+.text-blue-300,
+.text-blue-400,
+.text-cyan-200,
+.text-cyan-300,
+.text-indigo-300,
+.text-indigo-400,
+.text-sky-300,
+.text-sky-400 {
+  color: #efe4ff !important;
+}
+
+.shadow-blue-600\/30 {
+  --tw-shadow-color: rgba(194, 65, 12, 0.22) !important;
+}
+
+tr.hover\:bg-slate-50\/80:hover,
+.hover\:bg-slate-50:hover,
+.hover\:bg-slate-50\/80:hover,
+.hover\:bg-slate-100:hover {
+  background-color: #f3e8ff !important;
+}
+
+input,
+select,
+textarea {
+  background-color: #fff !important;
+  color: #241033 !important;
+  border-color: #b794e0 !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #5c4578 !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.focus\:ring-blue-500:focus {
+  --tw-ring-color: rgba(194, 65, 12, 0.55) !important;
+  outline: none !important;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px rgba(194, 65, 12, 0.5),
+    0 0 12px rgba(194, 65, 12, 0.16) !important;
+}
+
+/* Activity stream: work notes stay warm, comments stay violet, both high contrast. */
+.activity-stream {
+  background-color: #f3eafb !important;
+  border-color: #d4c2ea !important;
+}
+
+.activity-work-note {
+  background-color: #fff4e0 !important;
+  border-color: #d97706 !important;
+  color: #3b2208 !important;
+}
+
+.activity-comment {
+  background-color: #f6f0ff !important;
+  border-color: #7c3aed !important;
+  color: #2a1248 !important;
+}
+
+.activity-kicker-note {
+  color: #7c2d12 !important;
+}
+
+.activity-kicker-comment {
+  color: #5b21b6 !important;
+}
+
+.activity-author,
+.activity-body {
+  color: inherit !important;
+}
+
+.activity-time {
+  color: #5c3d18 !important;
+}
+
+.activity-comment .activity-time {
+  color: #5b3d78 !important;
+}
+
+.activity-system {
+  color: #4a3268 !important;
+}
+
+/* Dark mode: near-black page, purple cards, light text. */
+html.dark,
+html.dark-theme,
+html.dark body.bg-slate-50,
+html.dark-theme body.bg-slate-50 {
+  background-color: #0c0c0e !important;
+  color: #f7f2fc !important;
+}
+
+.dark-theme {
+  color: #f7f2fc !important;
+}
+
+.dark-theme .bg-slate-50,
+.dark-theme .bg-slate-50\/70,
+.dark-theme .bg-slate-50\/80 {
+  background-color: #1c0e30 !important;
+  color: #f7f2fc !important;
+}
+
+.dark-theme .app-shell {
+  background-color: transparent !important;
+}
+
+.dark-theme .bg-white {
+  background-color: #2a1642 !important;
+  color: #f7f2fc !important;
+}
+
+.dark-theme .bg-slate-100 {
+  background-color: #3a2258 !important;
+  color: #f4eaff !important;
+}
+
+.dark-theme .bg-slate-200 {
+  background-color: #4a2d6c !important;
+}
+
+.dark-theme .border-slate-100,
+.dark-theme .border-slate-200,
+.dark-theme .border-slate-300,
+.dark-theme .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+.dark-theme .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #6b4c90 !important;
+}
+
+.dark-theme .text-slate-900,
+.dark-theme .text-slate-800,
+.dark-theme .text-slate-700,
+.dark-theme .text-slate-600,
+.dark-theme .hover\:text-slate-600:hover {
+  color: #f7f2fc !important;
+}
+
+.dark-theme .text-slate-500,
+.dark-theme .text-slate-400 {
+  color: #eadff8 !important;
+}
+
+.dark-theme .bg-blue-50,
+.dark-theme .bg-blue-50\/60,
+.dark-theme .bg-blue-100,
+.dark-theme .bg-indigo-50,
+.dark-theme .bg-indigo-50\/70,
+.dark-theme .bg-indigo-50\/80,
+.dark-theme .bg-indigo-100,
+.dark-theme .bg-purple-50,
+.dark-theme .hover\:bg-indigo-100:hover {
+  background-color: #3a2260 !important;
+  color: #f6edff !important;
+}
+
+.dark-theme .text-blue-600,
+.dark-theme .text-blue-700,
+.dark-theme .text-blue-800,
+.dark-theme .text-indigo-600,
+.dark-theme .text-indigo-700,
+.dark-theme .text-indigo-800,
+.dark-theme .text-indigo-900,
+.dark-theme .text-indigo-950,
+.dark-theme .text-purple-700 {
+  color: #f6edff !important;
+}
+
+.dark-theme .border-blue-200,
+.dark-theme .border-indigo-100,
+.dark-theme .border-indigo-200,
+.dark-theme .border-purple-200 {
+  border-color: #c4b5fd !important;
+}
+
+.dark-theme .bg-red-50,
+.dark-theme .bg-red-100 {
+  background-color: #4c1520 !important;
+  color: #ffe4e6 !important;
+}
+
+.dark-theme .text-red-600,
+.dark-theme .text-red-700,
+.dark-theme .text-red-800 {
+  color: #ffe4e6 !important;
+}
+
+.dark-theme .border-red-200 {
+  border-color: #fb7185 !important;
+}
+
+.dark-theme .bg-amber-50 {
+  background-color: #3f2a10 !important;
+  color: #ffedd5 !important;
+}
+
+.dark-theme .text-amber-600,
+.dark-theme .text-amber-700,
+.dark-theme .text-amber-800 {
+  color: #ffedd5 !important;
+}
+
+.dark-theme .border-amber-200 {
+  border-color: #fbbf24 !important;
+}
+
+.dark-theme .bg-emerald-50 {
+  background-color: #064e3b !important;
+  color: #d1fae5 !important;
+}
+
+.dark-theme .text-emerald-600,
+.dark-theme .text-emerald-700,
+.dark-theme .text-emerald-800 {
+  color: #d1fae5 !important;
+}
+
+.dark-theme .border-emerald-200 {
+  border-color: #34d399 !important;
+}
+
+.dark-theme tr.hover\:bg-slate-50\/80:hover,
+.dark-theme .hover\:bg-slate-50:hover,
+.dark-theme .hover\:bg-slate-50\/80:hover,
+.dark-theme .hover\:bg-slate-100:hover {
+  background-color: #3a2258 !important;
+}
+
+.dark-theme input,
+.dark-theme select,
+.dark-theme textarea {
+  background-color: #32184c !important;
+  color: #f8f2ff !important;
+  border-color: #8b6bb5 !important;
+}
+
+.dark-theme input::placeholder,
+.dark-theme textarea::placeholder {
+  color: #e4d4f5 !important;
+}
+
+.dark-theme input:focus,
+.dark-theme select:focus,
+.dark-theme textarea:focus,
+.dark-theme .focus\:ring-blue-500:focus {
+  box-shadow:
+    0 0 0 2px #241038,
+    0 0 0 4px rgba(194, 65, 12, 0.55),
+    0 0 12px rgba(194, 65, 12, 0.18) !important;
+}
+
+.dark-theme .activity-stream {
+  background-color: #1c0e30 !important;
+  border-color: #6b4c90 !important;
+}
+
+.dark-theme .activity-work-note {
+  background-color: #3f2912 !important;
+  border-color: #f0b15a !important;
+  color: #fff8ee !important;
+}
+
+.dark-theme .activity-comment {
+  background-color: #321850 !important;
+  border-color: #c4b5fd !important;
+  color: #fbf7ff !important;
+}
+
+.dark-theme .activity-kicker-note {
+  color: #ffd7a8 !important;
+}
+
+.dark-theme .activity-kicker-comment {
+  color: #f0e4ff !important;
+}
+
+.dark-theme .activity-work-note .activity-time {
+  color: #f3d7b4 !important;
+}
+
+.dark-theme .activity-comment .activity-time {
+  color: #e7d8f8 !important;
+}
+
+.dark-theme .activity-system {
+  color: #eadff8 !important;
+}
+
+/* Page canvas is near-black in both themes. Cards keep their own fills.
+   The shell stays clear so the smoke layer can show through the gaps. */
+body.min-h-full {
+  background-color: #0c0c0e !important;
+}
+
+.app-shell {
+  background-color: transparent !important;
+}
+
+.smoke-field {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40vh;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.55) 42%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.55) 42%,
+    transparent 100%
+  );
+}
+
+.smoke-field span {
+  position: absolute;
+  bottom: -35%;
+  height: 78%;
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(232, 232, 238, 0.5) 0%,
+    rgba(186, 186, 194, 0.22) 40%,
+    transparent 72%
+  );
+  filter: blur(22px);
+  opacity: 0;
+  animation: smoke-rise linear infinite;
+}
+
+.smoke-field span:nth-child(1) {
+  left: -12%;
+  width: 46vw;
+  animation-duration: 17s;
+}
+
+.smoke-field span:nth-child(2) {
+  left: 12%;
+  width: 54vw;
+  animation-duration: 23s;
+  animation-delay: -8s;
+}
+
+.smoke-field span:nth-child(3) {
+  left: 38%;
+  width: 40vw;
+  animation-duration: 19s;
+  animation-delay: -13s;
+}
+
+.smoke-field span:nth-child(4) {
+  left: 58%;
+  width: 48vw;
+  animation-duration: 26s;
+  animation-delay: -4s;
+}
+
+.smoke-field span:nth-child(5) {
+  left: 4%;
+  width: 72vw;
+  height: 64%;
+  animation-duration: 29s;
+  animation-delay: -18s;
+}
+
+@keyframes smoke-rise {
+  0% {
+    transform: translate3d(0, 28%, 0) scale(1);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(4%, -125%, 0) scale(1.28);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smoke-field span {
+    animation: none;
+    opacity: 0.22;
+    bottom: 0;
+    transform: none;
+  }
+}
